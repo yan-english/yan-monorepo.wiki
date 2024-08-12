@@ -53,7 +53,7 @@ MANAGE_ROLES: {
 - Create a middleware to verify token and verify permission.
 - Consider use caching to verify permission (avoid query in the DB)
 
-### Example code
+## Example code
 1. Create React hooks and components to verify the permissions
 - usePermissions
 ```typescript
@@ -117,5 +117,41 @@ export function RoleManagement() {
       </div>
     </PermissionGate>
   );
+}
+```
+- Because permission is the info that cannot edited on the UI, consider create a seeder to insert it into the database
+``` typescript
+// permissions.seeder.ts
+import { Seeder, Factory } from 'typeorm-seeding';
+import { Connection } from 'typeorm';
+import { Permission } from '../entities/permission.entity';
+import { PERMISSIONS } from '../../shared/permissions';
+
+export class CreatePermissions implements Seeder {
+  public async run(factory: Factory, connection: Connection): Promise<void> {
+    const permissionRepository = connection.getRepository(Permission);
+
+    for (const [key, value] of Object.entries(PERMISSIONS)) {
+      const existingPermission = await permissionRepository.findOne({ where: { key } });
+
+      if (!existingPermission) {
+        await permissionRepository.save({
+          key,
+          name: value.name,
+          description: value.description,
+          clientPermissions: value.clientPermissions,
+          serverEndpoints: value.serverEndpoints,
+        });
+      } else {
+        // Update existing permission if needed
+        await permissionRepository.update(existingPermission.id, {
+          name: value.name,
+          description: value.description,
+          clientPermissions: value.clientPermissions,
+          serverEndpoints: value.serverEndpoints,
+        });
+      }
+    }
+  }
 }
 ```
