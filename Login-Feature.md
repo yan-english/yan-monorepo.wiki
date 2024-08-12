@@ -1,9 +1,9 @@
 # Authentication
 - Apply access token & refresh token mechanism
 ## How to it works?
-- Step 1: After the user login successfuly, the server will return access token & refresh token in the response. FE side will store both tokens (in local stogare or cookie...)
+- Step 1: After the user login successfully, the server will return access token & refresh token in the response. FE side will store both tokens (in local storage or cookie...)
 - Step 2: Each API request behind FE will attach the access token in the header and then call API.
-- Step 3: If the server reponsed with HTTP status 401 and message: "Token has expried", FE need to call API `/refresh-token` using the refresh token. The server will return new both access token and refresh token.
+- Step 3: If the server responded with HTTP status 401 and message: "Token has expired", FE need to call API `/refresh-token` using the refresh token. The server will return new both access token and refresh token.
 
 # Authorization
 - Apply Role-based access control.
@@ -36,9 +36,9 @@ MANAGE_ROLES: {
   },
 ```
 1. Login
-- User enterd login information in the UI, FE send login request to BE.
-- BE verify and the create a token and reponse to FE.
-- FE receive token and store it in local stogare or cookie or etc.
+- User entered login information in the UI, FE send login request to BE.
+- BE verify and then create a token and response to FE.
+- FE receive token and store it in local storage or cookie or etc.
 2. Get permissions information
 - After login success, FE call an API get user detail information (include info + permissions of the user) eg: `/api/users/me`
 - BE will return user infor and list permissions of the user.
