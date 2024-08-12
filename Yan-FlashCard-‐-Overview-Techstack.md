@@ -1,4 +1,4 @@
-Language: Typescript
-Front-end: React
-Backend: NestJS
-Database: PostgreSQL
+- Language: Typescript
+- Front-end: React
+- Backend: NestJS
+- Database: PostgreSQL
